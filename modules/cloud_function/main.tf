@@ -8,7 +8,7 @@ resource "google_storage_bucket" "function_bucket" {
 
 # Upload the zipped function code
 resource "google_storage_bucket_object" "function_archive" {
-  name   = "${var.name}-${timestamp()}.zip"
+  name   = "${var.name}-${filemd5(var.source_zip_path)}.zip"
   bucket = google_storage_bucket.function_bucket.name
   source = var.source_zip_path
 }
